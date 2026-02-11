@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Jordan's Menu | Key System</title>
+    <style>
+        body { background-color: #121212; color: white; font-family: sans-serif; text-align: center; padding-top: 50px; }
+        .box { background: #1e1e1e; padding: 30px; border-radius: 10px; border: 2px solid #ff0000; display: inline-block; box-shadow: 0 0 20px #ff000055; }
+        h1 { color: #ff0000; text-shadow: 2px 2px 5px black; }
+        .key-display { font-size: 24px; color: #00ff00; margin: 20px; font-weight: bold; background: #000; padding: 10px; border: 1px dashed #00ff00; }
+        button { background: #ff0000; color: white; border: none; padding: 10px 20px; cursor: pointer; font-weight: bold; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h1>JORDAN'S MENU</h1>
+        <p>Your unique key for this session is:</p>
+        <div id="keyBox" class="key-display">Loading...</div>
+        <button onclick="copyKey()">COPY KEY</button>
+    </div>
+
+    <script>
+        // Get the PlayerID from the URL (the Roblox script sends this)
+        const urlParams = new URLSearchParams(window.location.search);
+        const userId = urlParams.get('id');
+
+        if (userId) {
+            // This math must match your Roblox script!
+            const timeChunk = math.floor(Date.now() / 600000); // 10 min window
+            const generatedKey = (parseInt(userId) + 67).toString().split("").reverse().join("");
+            document.getElementById("keyBox").innerText = generatedKey;
+        } else {
+            document.getElementById("keyBox").innerText = "INVALID SESSION";
+        }
+
+        function copyKey() {
+            const text = document.getElementById("keyBox").innerText;
+            navigator.clipboard.writeText(text);
+            alert("Key copied!");
+        }
+    </script>
+</body>
+</html>
